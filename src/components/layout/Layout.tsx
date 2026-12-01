@@ -11,7 +11,9 @@ export default function Layout() {
       <ScrollToTop />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Suspense fallback={<p role="status" className="container-page py-24 text-muted">Loading…</p>}>
+        {/* The placeholder is a full screen tall so the footer stays below the fold while a page loads. A short
+            placeholder lets the footer sit mid-screen and then jump when the page arrives (a large layout shift). */}
+        <Suspense fallback={<div role="status" className="container-page min-h-screen py-24 text-muted">Loading…</div>}>
           <Outlet />
         </Suspense>
       </main>

@@ -39,6 +39,10 @@ test.describe('every page loads cleanly', () => {
     await page.goto('/this-page-does-not-exist');
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   });
+  test('an unknown article address shows the 404 page too', async ({ page }) => {
+    await page.goto('/science/not-an-article');
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  });
   test('pages load on demand: opening another page fetches new code instead of everything up front', async ({ page }) => {
   const scripts = new Set<string>();
   page.on('response', (r) => {
